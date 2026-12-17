@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Bugシリーズ公式ホームページ。暇との無縁の生活を。タイトル一覧、BugLauncher、Bugアカウント、ニュース。">
+<link rel="icon" href="data:,">
+<title>Bug — 暇との無縁の生活を</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#040506; --bg2:#090b0d; --panel:#0b0e11; --panel2:#10141a;
+  --ink:#f2f7f7; --muted:#9fb0b5; --dim:#66767d;
+  --cyan:#00efff; --magenta:#ff2e9a; --lime:#baff2e; --amber:#ffb52e; --violet:#9a6bff;
+  --line:rgba(0,239,255,.18); --line2:rgba(255,255,255,.09);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  line-height:1.7;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+::selection{background:var(--cyan);color:#00181b}
+a{color:inherit}
+button{font:inherit;min-height:44px;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(4,5,6,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:28px;min-height:64px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+.logo-mark{
+  width:38px;height:38px;display:grid;place-items:center;flex:none;
+  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+  background:linear-gradient(135deg,var(--cyan),var(--magenta));
+  color:#02090a;font-family:Orbitron,sans-serif;font-weight:900;font-size:19px;
+  filter:drop-shadow(0 0 10px rgba(0,239,255,.55));
+}
+.logo b{font-family:Orbitron,sans-serif;font-size:24px;letter-spacing:.14em}
+.logo small{display:block;font-size:10px;letter-spacing:.32em;color:var(--cyan);line-height:1;margin-top:2px}
+.nav-links{display:flex;gap:4px;margin-left:auto;align-items:center}
+.nav-links a{
+  text-decoration:none;color:var(--muted);font-weight:700;font-size:14px;
+  padding:10px 13px;border-radius:10px;white-space:nowrap;
+}
+.nav-links a:hover{color:#fff;background:rgba(0,239,255,.08)}
+.nav-account{
+  border:1px solid rgba(255,181,46,.45);color:var(--amber)!important;
+}
+.nav-account:hover{background:rgba(255,181,46,.1)!important}
+.closed-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:7px;box-shadow:0 0 8px var(--amber);vertical-align:2px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+#stars{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(720px 420px at 82% 8%,rgba(255,46,154,.20),transparent 62%),
+    radial-gradient(820px 520px at 8% 88%,rgba(0,239,255,.16),transparent 62%),
+    linear-gradient(180deg,rgba(4,5,6,.25),rgba(4,5,6,.88) 88%);
+}
+.hero-grid-floor{
+  position:absolute;left:-20%;right:-20%;bottom:-6%;height:46%;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,rgba(0,239,255,.22) 0 1px,transparent 1px 72px),
+    repeating-linear-gradient(0deg,rgba(0,239,255,.20) 0 1px,transparent 1px 44px);
+  transform:perspective(560px) rotateX(62deg);transform-origin:bottom;
+  mask-image:linear-gradient(180deg,transparent,#000 45%);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 45%);
+}
+.hero-inner{position:relative;padding:92px 0 104px}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;
+  border:1px solid var(--line);border-radius:999px;padding:6px 15px;
+  font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:.3em;color:var(--cyan);
+  background:rgba(0,239,255,.05);
+}
+.hero-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+h1{
+  margin:30px 0 0;font-weight:900;line-height:1.16;letter-spacing:.01em;
+  font-size:clamp(44px,8.4vw,96px);
+  text-shadow:0 0 34px rgba(0,239,255,.28);
+}
+h1 .neon{
+  color:var(--cyan);
+  text-shadow:0 0 8px rgba(0,239,255,.9),0 0 30px rgba(0,239,255,.65),0 0 72px rgba(0,239,255,.4);
+}
+h1 .pink{
+  color:#fff;
+  text-shadow:0 0 8px rgba(255,46,154,.85),0 0 34px rgba(255,46,154,.6),0 0 80px rgba(255,46,154,.38);
+}
+.hero-sub{margin:28px 0 0;max-width:620px;color:var(--muted);font-size:clamp(15px,2vw,18px);font-weight:500}
+.hero-sub strong{color:#fff}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+  padding:14px 26px;border-radius:12px;font-weight:900;font-size:15px;border:1px solid transparent;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn svg{flex:none}
+.btn-primary{
+  background:linear-gradient(92deg,var(--cyan),#37b6ff);color:#00141a;
+  box-shadow:0 0 0 rgba(0,239,255,0);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(0,239,255,.35)}
+.btn-ghost{border-color:rgba(255,46,154,.55);color:#ffd7ec;background:rgba(255,46,154,.06)}
+.btn-ghost:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(255,46,154,.28);background:rgba(255,46,154,.12)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:0;margin-top:56px;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:rgba(9,11,13,.72);max-width:680px}
+.stat{flex:1 1 150px;padding:16px 20px;border-right:1px solid var(--line2)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:Orbitron,sans-serif;font-size:28px;line-height:1.15;color:#fff}
+.stat b i{font-style:normal;color:var(--cyan)}
+.stat span{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.08em}
+
+/* marquee */
+.marquee{border-bottom:1px solid var(--line2);overflow:hidden;background:var(--bg2);padding:13px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:slide 36s linear infinite}
+.marquee span{
+  font-family:Orbitron,sans-serif;font-weight:700;font-size:13px;letter-spacing:.22em;
+  color:var(--dim);padding:0 26px;white-space:nowrap;
+}
+.marquee span em{font-style:normal;color:var(--cyan)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+section{padding:84px 0}
+.sec-head{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap;margin-bottom:36px}
+.sec-kicker{font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:.34em;color:var(--magenta);font-weight:700;margin:0 0 8px}
+h2{margin:0;font-size:clamp(30px,4.6vw,46px);font-weight:900;line-height:1.25}
+.sec-note{margin:0 0 4px auto;color:var(--muted);font-size:14px;max-width:420px}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+.filter{
+  border:1px solid var(--line2);background:var(--panel);color:var(--muted);
+  border-radius:999px;padding:9px 20px;font-weight:900;font-size:14px;
+  transition:all .16s ease;
+}
+.filter small{font-family:Orbitron,sans-serif;font-size:11px;margin-left:7px;color:var(--dim)}
+.filter:hover{border-color:var(--line);color:#fff}
+.filter[aria-pressed="true"]{
+  background:rgba(0,239,255,.12);border-color:var(--cyan);color:#fff;
+  box-shadow:0 0 18px rgba(0,239,255,.25),inset 0 0 12px rgba(0,239,255,.08);
+}
+.filter[aria-pressed="true"] small{color:var(--cyan)}
+
+/* group headings */
+.group-head{display:flex;align-items:center;gap:16px;margin:44px 0 20px}
+.group-head:first-of-type{margin-top:0}
+.group-head h3{margin:0;font-size:20px;font-weight:900;white-space:nowrap}
+.group-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.group-head .count{font-family:Orbitron,sans-serif;font-size:12px;color:var(--dim);letter-spacing:.18em}
+
+/* warning */
+.warning{
+  display:flex;gap:14px;align-items:flex-start;
+  border:1px solid rgba(255,181,46,.5);border-radius:14px;
+  background:linear-gradient(92deg,rgba(255,181,46,.10),rgba(255,181,46,.03));
+  padding:17px 20px;margin-bottom:24px;
+}
+.warning svg{flex:none;margin-top:3px;color:var(--amber)}
+.warning p{margin:0;font-size:14.5px;color:#ffe2b0;font-weight:700}
+.warning p small{display:block;color:#c8a86a;font-weight:500;margin-top:3px;font-size:13px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.grid-featured{grid-template-columns:1fr 1fr;gap:20px}
+.card{
+  --accent:var(--cyan);
+  position:relative;border:1px solid var(--line2);border-radius:var(--radius);
+  background:var(--panel);overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--accent) 65%,transparent);box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 26px color-mix(in srgb,var(--accent) 26%,transparent)}
+.card-art{
+  position:relative;height:148px;overflow:hidden;flex:none;
+  background:
+    radial-gradient(340px 200px at 85% -10%,color-mix(in srgb,var(--accent) 42%,transparent),transparent 65%),
+    linear-gradient(150deg,color-mix(in srgb,var(--accent) 20%,#05070a),#05070a 72%);
+}
+.grid-featured .card-art{height:212px}
+.card-art::before{
+  content:"";position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.055) 0 1px,transparent 1px 34px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 34px);
+}
+.card-art::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:56px;
+  background:linear-gradient(180deg,transparent,rgba(4,5,6,.72));
+}
+.card-glyph{
+  position:absolute;right:14px;bottom:-16px;z-index:1;
+  font-family:Orbitron,sans-serif;font-weight:900;font-size:104px;line-height:1;
+  color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--accent) 72%,transparent);
+  text-shadow:0 0 34px color-mix(in srgb,var(--accent) 34%,transparent);
+  user-select:none;
+}
+.grid-featured .card-glyph{font-size:158px}
+.card-icon{position:absolute;left:20px;top:20px;z-index:2;color:var(--accent);filter:drop-shadow(0 0 9px color-mix(in srgb,var(--accent) 80%,transparent))}
+.badge{
+  position:absolute;left:20px;bottom:16px;z-index:2;
+  font-size:11px;font-weight:900;letter-spacing:.14em;padding:4px 11px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--accent) 70%,transparent);
+  color:var(--accent);background:rgba(4,5,6,.72);
+}
+.badge-soon{color:#0a0c05;background:var(--lime);border-color:var(--lime);box-shadow:0 0 18px rgba(186,255,46,.5)}
+.card-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:7px;flex:1}
+.card-body h4{margin:0;font-family:Orbitron,sans-serif;font-size:21px;font-weight:900;letter-spacing:.02em}
+.grid-featured .card-body h4{font-size:29px}
+.card-genre{font-size:12px;font-weight:900;letter-spacing:.16em;color:var(--accent);margin:0}
+.card-desc{margin:0;color:var(--muted);font-size:14px;flex:1}
+.grid-featured .card-desc{font-size:15px}
+.card-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.card-tags span{font-size:11px;font-weight:700;color:var(--dim);border:1px solid var(--line2);border-radius:999px;padding:3px 10px}
+
+/* ---------- launcher ---------- */
+.launcher-sec{background:var(--bg2);border-block:1px solid var(--line2);position:relative;overflow:hidden}
+.launcher-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(760px 420px at 12% 0%,rgba(0,239,255,.10),transparent 60%),radial-gradient(640px 400px at 95% 100%,rgba(255,46,154,.09),transparent 60%);pointer-events:none}
+.launcher-grid{position:relative;display:grid;grid-template-columns:1fr 1.08fr;gap:52px;align-items:center}
+.launcher-copy p{color:var(--muted);margin:18px 0 0;font-size:15.5px}
+.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}
+.steps li{display:flex;gap:15px;align-items:flex-start}
+.steps .n{
+  flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  font-family:Orbitron,sans-serif;font-weight:900;font-size:14px;color:var(--cyan);
+  border:1px solid var(--line);background:rgba(0,239,255,.06);
+}
+.steps b{display:block;font-size:15px}
+.steps span{color:var(--muted);font-size:13.5px}
+.install-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:34px}
+.btn-install{
+  display:inline-flex;align-items:center;gap:11px;border:0;border-radius:12px;
+  padding:16px 30px;font-weight:900;font-size:16px;color:#00141a;
+  background:linear-gradient(92deg,var(--cyan),#37b6ff);
+  box-shadow:0 12px 36px rgba(0,239,255,.28);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.btn-install:hover:not(:disabled){transform:translateY(-2px)}
+.btn-install:disabled{background:#1a2129;color:#7d8b93;box-shadow:none;cursor:not-allowed;border:1px solid var(--line2)}
+.install-note{font-size:13px;color:var(--dim);font-weight:700}
+.install-note b{color:var(--amber)}
+
+/* mock window */
+.mock{
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#070a0d;
+  box-shadow:0 34px 80px rgba(0,0,0,.65),0 0 44px rgba(0,239,255,.12);
+}
+.mock-bar{display:flex;align-items:center;gap:8px;padding:13px 17px;border-bottom:1px solid var(--line2);background:#0a0e12}
+.mock-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.mock-bar i:nth-child(1){background:#ff5f57}.mock-bar i:nth-child(2){background:#febc2e}.mock-bar i:nth-child(3){background:#28c840}
+.mock-bar span{margin-left:9px;font-family:Orbitron,sans-serif;font-size:12px;letter-spacing:.2em;color:var(--muted)}
+.mock-body{display:grid;grid-template-columns:128px 1fr;min-height:330px}
+.mock-side{border-right:1px solid var(--line2);padding:18px 13px;display:flex;flex-direction:column;gap:5px;background:rgba(255,255,255,.015)}
+.mock-side span{font-size:12.5px;font-weight:700;color:var(--dim);padding:8px 11px;border-radius:8px}
+.mock-side span.on{color:#00141a;background:var(--cyan);box-shadow:0 0 16px rgba(0,239,255,.4)}
+.mock-main{padding:20px}
+.mock-main h5{margin:0 0 4px;font-size:16px;font-weight:900}
+.mock-main>p{margin:0 0 16px;font-size:12px;color:var(--dim)}
+.mock-row{
+  display:flex;align-items:center;gap:13px;padding:11px 13px;border:1px solid var(--line2);
+  border-radius:12px;margin-bottom:9px;background:rgba(255,255,255,.02);
+}
+.mock-row .hex{
+  flex:none;width:34px;height:34px;display:grid;place-items:center;
+  clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+  font-family:Orbitron,sans-serif;font-weight:900;font-size:14px;color:#05070a;
+}
+.mock-row b{font-family:Orbitron,sans-serif;font-size:13.5px;display:block;line-height:1.3}
+.mock-row small{color:var(--dim);font-size:11px}
+.mock-row .play{
+  margin-left:auto;flex:none;font-size:11.5px;font-weight:900;padding:6px 15px;border-radius:8px;
+  border:1px solid var(--line);color:var(--cyan);background:rgba(0,239,255,.07);
+}
+.mock-row .play.soon{border-color:rgba(186,255,46,.4);color:var(--lime);background:rgba(186,255,46,.06)}
+
+/* ---------- account ---------- */
+.account-card{
+  position:relative;overflow:hidden;border:1px solid rgba(255,181,46,.38);border-radius:22px;
+  background:linear-gradient(120deg,#0d0b06,#090b0d 55%);
+  padding:clamp(30px,5vw,56px);
+  display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;
+}
+.account-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(-45deg,rgba(255,181,46,.05) 0 14px,transparent 14px 30px);
+}
+.account-copy{position:relative}
+.account-copy h2{margin-bottom:14px}
+.account-copy p{margin:0;color:var(--muted);font-size:15.5px;max-width:560px}
+.account-perks{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.account-perks span{
+  font-size:12.5px;font-weight:700;color:#cdb98f;border:1px solid rgba(255,181,46,.3);
+  border-radius:999px;padding:6px 14px;background:rgba(255,181,46,.05);
+}
+.account-gate{position:relative;text-align:center;border:1px dashed rgba(255,181,46,.45);border-radius:18px;padding:34px 24px;background:rgba(4,5,6,.55)}
+.account-gate .lock{color:var(--amber);filter:drop-shadow(0 0 14px rgba(255,181,46,.55))}
+.account-gate .closed-word{
+  font-size:30px;font-weight:900;letter-spacing:.28em;margin:14px 0 4px;color:var(--amber);
+  text-shadow:0 0 22px rgba(255,181,46,.5);
+}
+.account-gate p{margin:0 0 22px;color:var(--muted);font-size:13.5px}
+.btn-account{
+  width:100%;border:1px solid var(--line2);border-radius:12px;padding:15px 20px;
+  background:#161b21;color:#77858d;font-weight:900;font-size:15px;cursor:not-allowed;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+}
+
+/* ---------- news ---------- */
+.news-list{border-top:1px solid var(--line2)}
+.news-item{
+  display:grid;grid-template-columns:128px 118px 1fr auto;gap:20px;align-items:center;
+  padding:23px 8px;border-bottom:1px solid var(--line2);text-decoration:none;
+  transition:background .16s ease,padding-left .16s ease;
+}
+.news-item:hover{background:rgba(0,239,255,.035);padding-left:16px}
+.news-date{font-family:Orbitron,sans-serif;font-size:13px;color:var(--dim);letter-spacing:.08em}
+.news-cat{
+  justify-self:start;font-size:11px;font-weight:900;letter-spacing:.14em;padding:4px 12px;border-radius:999px;
+  border:1px solid var(--line);color:var(--cyan);background:rgba(0,239,255,.05);white-space:nowrap;
+}
+.news-cat.cat-soon{border-color:rgba(186,255,46,.45);color:var(--lime);background:rgba(186,255,46,.05)}
+.news-cat.cat-account{border-color:rgba(255,181,46,.45);color:var(--amber);background:rgba(255,181,46,.05)}
+.news-title{font-weight:900;font-size:16.5px;line-height:1.5}
+.news-title small{display:block;color:var(--muted);font-weight:500;font-size:13.5px;margin-top:2px}
+.news-arrow{color:var(--dim);transition:transform .16s ease,color .16s ease}
+.news-item:hover .news-arrow{transform:translateX(4px);color:var(--cyan)}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:52px 0 44px}
+.footer-grid{display:flex;flex-wrap:wrap;gap:34px;align-items:flex-start}
+.footer-brand p{margin:14px 0 0;color:var(--dim);font-size:13.5px;max-width:340px}
+.footer-links{display:flex;gap:56px;margin-left:auto;flex-wrap:wrap}
+.footer-links h6{margin:0 0 13px;font-family:Orbitron,sans-serif;font-size:11px;letter-spacing:.3em;color:var(--cyan)}
+.footer-links a{display:block;color:var(--muted);text-decoration:none;font-size:14px;font-weight:700;padding:5px 0}
+.footer-links a:hover{color:#fff}
+.copyright{margin-top:42px;padding-top:22px;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;color:var(--dim);font-size:12.5px}
+.copyright .slogan{color:var(--muted);font-weight:900;letter-spacing:.1em}
+
+.reveal{opacity:1}
+[hidden]{display:none!important}
+
+@media (max-width:1020px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .launcher-grid{grid-template-columns:1fr;gap:42px}
+  .account-card{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .wrap{width:calc(100% - 32px)}
+  section{padding:60px 0}
+  .nav{gap:10px;min-height:58px}
+  .logo{gap:8px}.logo b{font-size:19px}.logo-mark{width:32px;height:32px;font-size:16px}
+  .nav-links{gap:2px;min-width:0}
+  .nav-links a{padding:9px 6px;font-size:12.5px}
+  .nav-links a.hide-sm{display:none}
+  .logo small{display:none}
+  .hero-inner{padding:60px 0 76px}
+  .grid,.grid-featured{grid-template-columns:1fr}
+  .grid-featured .card-art{height:176px}
+  .stat{flex-basis:33.33%;padding:14px 13px}
+  .stat b{font-size:21px}
+  .news-item{grid-template-columns:auto auto;gap:8px 14px;padding:20px 4px}
+  .news-title{grid-column:1/-1}
+  .news-arrow{display:none}
+  .mock-body{grid-template-columns:1fr}
+  .mock-side{flex-direction:row;border-right:0;border-bottom:1px solid var(--line2);padding:11px 13px;overflow:hidden}
+  .mock-side span{white-space:nowrap}
+  .footer-links{margin-left:0;gap:40px}
+  .sec-note{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .marquee-track{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .card,.btn,.news-item{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Bug トップへ">
+      <span class="logo-mark" aria-hidden="true">B</span>
+      <span><b>BUG</b><small>GAME SERIES</small></span>
+    </a>
+    <nav class="nav-links" aria-label="メインナビゲーション">
+      <a href="#titles">タイトル</a>
+      <a href="#launcher" class="hide-sm">BugLauncher</a>
+      <a href="#news" class="hide-sm">ニュース</a>
+      <a href="#account" class="nav-account"><span class="closed-dot" aria-hidden="true"></span>Bugアカウント（閉鎖中）</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <div class="hero-grid-floor" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <span class="hero-tag">BUG GAME SERIES</span>
+      <h1><span class="neon">暇</span>との<span class="pink">無縁</span>の<br>生活を。</h1>
+      <p class="hero-sub">剣戟、レース、農場、都市開発、そしてネオンの街とハッカーの作戦まで。<strong>Bugシリーズ</strong>は、あなたの暇を食い尽くすために生まれたゲーム群です。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#titles">
+          タイトル一覧を見る
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#launcher">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 19h16"/></svg>
+          BugLauncherをインストール
+        </a>
+      </div>
+      <div class="hero-stats" aria-label="Bugシリーズ概要">
+        <div class="stat"><b>10</b><span>タイトル</span></div>
+        <div class="stat"><b>2</b><span>近日公開</span></div>
+        <div class="stat"><b>1</b><span>ランチャーで全部</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- TITLES -->
+  <section id="titles">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-kicker">TITLES</p>
+          <h2>タイトル一覧</h2>
+        </div>
+        <p class="sec-note">ジャンルはバラバラ、目指すものはひとつ。暇を消すこと。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="タイトルの絞り込み">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">すべて<small>10</small></button>
+        <button class="filter" type="button" data-filter="soon" aria-pressed="false">近日公開<small>2</small></button>
+        <button class="filter" type="button" data-filter="existing" aria-pressed="false">既存タイトル<small>8</small></button>
+      </div>
+
+      <!-- 近日公開 -->
+      <div data-group="soon">
+        <div class="group-head">
+          <h3>近日公開</h3><span class="rule"></span><span class="count">COMING SOON</span>
+        </div>
+        <div class="grid grid-featured">
+          <article class="card reveal" style="--accent:#ff2e9a">
+            <div class="card-art">
+              <span class="card-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l4-5v18M9 21V11h6v10M15 21V6l4 3v12"/><path d="M7 8h.01M7 12h.01M12 15h.01M12 18h.01"/></svg></span>
+              <span class="card-glyph" aria-hidden="true">B</span>
+              <span class="badge badge-soon">近日公開</span>
+            </div>
+            <div class="card-body">
+              <p class="card-genre">オープンワールド・アクション</p>
+              <h4>BugBarsLand</h4>
+              <p class="card-desc">自治都市ネオバース。バー「BAR DEEP SEA」を拠点に依頼をこなし、企業と国家の陰謀に巻き込まれていく、重厚なストーリー主導のオープンワールド。</p>
+              <div class="card-tags"><span>ネオン</span><span>ストーリー</span><span>依頼・手配・逃走</span></div>
+            </div>
+          </article>
+
+          <article class="card reveal" style="--accent:#00efff">
+            <div class="card-art">
+              <span class="card-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7 5 5-5 5M13 17h6"/><rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/></svg></span>
+              <span class="card-glyph" aria-hidden="true">H</span>
+              <span class="badge badge-soon">近日公開</span>
+            </div>
+            <div class="card-body">
+              <p class="card-genre">ハッカー・シミュレーション</p>
+              <h4>BugHak</h4>
+              <p class="card-desc">架空言語「Hak」を実際に打ち込んで敵サーバーへ侵入する本格ハッカーゲーム。AI相棒HAYATEと作戦を練り、痕跡を消して姿を消せ。</p>
+              <div class="card-tags"><span>架空言語Hak</span><span>ターミナル</span><span>作戦</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 既存8本 -->
+      <div data-group="existing">
+        <div class="group-head">
+          <h3>既存タイトル</h3><span class="rule"></span><span class="count">8 TITLES</span>
+        </div>
+
+        <div class="warning" role="note">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 10v4.5M12 17.4h.01"/></svg>
+          <p>既存の8本は最初期に作成したものであり、皆さんが想定している以上にクオリティが低い可能性があります。
+          <small>Bugシリーズの出発点として、そのまま掲載しています。あたたかい目でどうぞ。</small></p>
+        </div>
+
+        <div class="grid" id="existingGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LAUNCHER -->
+  <section id="launcher" class="launcher-sec">
+    <div class="wrap launcher-grid">
+      <div class="launcher-copy reveal">
+        <p class="sec-kicker">BUGLAUNCHER</p>
+        <h2>全部、ひとつの<br>ランチャーから。</h2>
+        <p>BugLauncherは、Bugシリーズ専用のランチャーです。タイトルのインストールとアップデート、起動までを一か所で。セーブや設定はアップデートしても引き継がれます。</p>
+        <ol class="steps">
+          <li><span class="n">1</span><div><b>BugLauncherをインストール</b><span>Windows対応。まずはランチャー本体を入れるだけ。</span></div></li>
+          <li><span class="n">2</span><div><b>遊びたいタイトルを選ぶ</b><span>一覧から選んでインストール。アップデートも自動で届きます。</span></div></li>
+          <li><span class="n">3</span><div><b>暇との無縁の生活へ</b><span>起動したら、あとは遊ぶだけ。</span></div></li>
+        </ol>
+        <div class="install-row">
+          <a class="btn-install" href="downloads/BugLauncher_public_v1.2.0.zip" download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 19h16"/></svg>
+            BugLauncherをインストール
+          </a>
+          <span class="install-note">Windows対応 / v1.2.0 / zipを展開してBugLauncherSetup.exeを実行</span>
+        </div>
+      </div>
+
+      <div class="mock reveal" aria-hidden="true">
+        <div class="mock-bar"><i></i><i></i><i></i><span>BUGLAUNCHER</span></div>
+        <div class="mock-body">
+          <div class="mock-side">
+            <span class="on">ライブラリ</span><span>ストア</span><span>ニュース</span><span>設定</span>
+          </div>
+          <div class="mock-main">
+            <h5>ライブラリ</h5>
+            <p>インストール済み・近日公開タイトル</p>
+            <div class="mock-row"><span class="hex" style="background:#ff2e9a">B</span><div><b>BugBarsLand</b><small>オープンワールド</small></div><span class="play soon">近日公開</span></div>
+            <div class="mock-row"><span class="hex" style="background:#00efff">H</span><div><b>BugHak</b><small>ハッカー</small></div><span class="play soon">近日公開</span></div>
+            <div class="mock-row"><span class="hex" style="background:#9a6bff">B</span><div><b>BugBlade</b><small>剣戟アクション</small></div><span class="play">プレイ</span></div>
+            <div class="mock-row"><span class="hex" style="background:#baff2e">F</span><div><b>BugFarm</b><small>農場シミュレーション</small></div><span class="play">プレイ</span></div>
+            <div class="mock-row"><span class="hex" style="background:#ffb52e">C</span><div><b>BugCae</b><small>ドライブ</small></div><span class="play">プレイ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section id="account">
+    <div class="wrap">
+      <div class="account-card reveal">
+        <div class="account-copy">
+          <p class="sec-kicker" style="color:var(--amber)">BUG ACCOUNT</p>
+          <h2>Bugアカウント</h2>
+          <p>全タイトルの記録や実績をひとつのプロフィールに。セーブの同期や所有タイトルの管理も、Bugアカウントでまとめて扱えるよう準備を進めています。</p>
+          <div class="account-perks">
+            <span>プロフィール</span><span>シリーズ記録</span><span>クラウドセーブ</span><span>所有タイトル</span>
+          </div>
+        </div>
+        <div class="account-gate">
+          <span class="lock">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/></svg>
+          </span>
+          <p class="closed-word">閉鎖中</p>
+          <p>Bugアカウントは現在閉鎖中です。<br>しばらくの間、アクセスできません。</p>
+          <button class="btn-account" type="button" disabled aria-disabled="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+            ログイン（閉鎖中）
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" style="padding-top:8px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-kicker">NEWS</p>
+          <h2>ニュース</h2>
+        </div>
+        <p class="sec-note">Bugシリーズの最新情報をお知らせします。</p>
+      </div>
+      <div class="news-list reveal">
+        <a class="news-item" href="#titles">
+          <span class="news-date">2026.12.17</span>
+          <span class="news-cat cat-soon">近日公開</span>
+          <span class="news-title">BugBarsLand / BugHak、近日公開タイトルとして掲載開始<small>ネオンの自治都市と、架空言語で戦うハッカー作戦。続報をお待ちください。</small></span>
+          <span class="news-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="news-item" href="#top">
+          <span class="news-date">2026.12.17</span>
+          <span class="news-cat">お知らせ</span>
+          <span class="news-title">Bugホームページを開設しました<small>「暇との無縁の生活を」を掲げて、Bugシリーズの拠点ができました。</small></span>
+          <span class="news-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="news-item" href="#launcher">
+          <span class="news-date">2026.12.17</span>
+          <span class="news-cat">BugLauncher</span>
+          <span class="news-title">BugLauncherの配布準備を進めています<small>インストール方法と対応環境は、配布開始に合わせてこのページで案内します。</small></span>
+          <span class="news-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="news-item" href="#account">
+          <span class="news-date">2026.12.17</span>
+          <span class="news-cat cat-account">アカウント</span>
+          <span class="news-title">Bugアカウントは閉鎖中です<small>現在はアクセスできません。開設の際はニュースでお知らせします。</small></span>
+          <span class="news-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top" aria-label="Bug トップへ">
+          <span class="logo-mark" aria-hidden="true">B</span>
+          <span><b>BUG</b><small>GAME SERIES</small></span>
+        </a>
+        <p>暇との無縁の生活を。Bugシリーズは、ジャンルを問わず暇を消し続けるゲーム群です。</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h6>MENU</h6>
+          <a href="#titles">タイトル一覧</a>
+          <a href="#launcher">BugLauncher</a>
+          <a href="#account">Bugアカウント（閉鎖中）</a>
+          <a href="#news">ニュース</a>
+        </div>
+        <div>
+          <h6>COMING SOON</h6>
+          <a href="#titles">BugBarsLand</a>
+          <a href="#titles">BugHak</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 Bug</span>
+      <span class="slogan">暇との無縁の生活を。</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- existing titles ---- */
+  var icons = {
+    blade:'<path d="M4 20 16.5 7.5M14 4l6 6-3.5 1L15 7.5 14 4Z"/><path d="m13 11 2.5 2.5M5 15l4 4"/>',
+    hack:'<rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M9 20.5h6M12 16.5v4M7.5 9l2.5 2-2.5 2M13 13.5h3.5"/>',
+    ops:'<circle cx="12" cy="12" r="8"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/><circle cx="12" cy="12" r="1.4"/>',
+    rismo:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.5-6"/><path d="M2.5 21h19"/>',
+    farm:'<path d="M12 21v-8"/><path d="M12 13C12 9 9 6.5 4.5 6.5c0 4.5 2.5 7 7.5 6.5Z"/><path d="M12 11c0-3.6 2.6-5.8 7-5.8 0 4-2.2 6.2-7 5.8Z"/>',
+    quest:'<path d="M12 3l2.2 5.2L20 9l-4.2 3.8L17 18.5 12 15.6l-5 2.9 1.2-5.7L4 9l5.8-.8L12 3Z"/>',
+    city:'<path d="M3 21h18M6 21V9h5v12M11 21V4h6v17M17 21v-8h3v8"/><path d="M8.5 12.5h.01M8.5 16h.01M14 8h.01M14 11.5h.01M14 15h.01"/>',
+    cae:'<path d="M4 16.5 6 9.5A2 2 0 0 1 7.9 8h8.2A2 2 0 0 1 18 9.5l2 7"/><path d="M3 16.5h18V20h-2.5M3 20h2.5"/><circle cx="7.5" cy="17.8" r="1.7"/><circle cx="16.5" cy="17.8" r="1.7"/>'
+  };
+  var titles = [
+    {name:"BugBlade", genre:"一人称・剣戟アクション", desc:"刀と大剣を切り替えて斬り込む一人称アクション。迫るウェーブとボスを、斬撃の残像で切り裂け。", accent:"#9a6bff", icon:"blade", tags:["アクション","3D"]},
+    {name:"BugHack", genre:"OS / ハッキング", desc:"デスクトップと3D空間を行き来する、Bugシリーズ初期のハッキングゲーム。", accent:"#00efff", icon:"hack", tags:["ハッキング","3D"]},
+    {name:"BugOps", genre:"FPS / シューター", desc:"銃を手にBOTと撃ち合う作戦型FPS。走って、狙って、制圧せよ。", accent:"#ff5f57", icon:"ops", tags:["FPS","アクション"]},
+    {name:"BugRismo", genre:"レース", desc:"サーキットを攻めるタイムアタック・レース。ベストラップを削り続ける一台との対話。", accent:"#37b6ff", icon:"rismo", tags:["レース","タイムアタック"]},
+    {name:"BugFarm", genre:"農場シミュレーション", desc:"耕して、蒔いて、水をやって、収穫する。季節と天気に寄り添う、のんびり農場生活。", accent:"#baff2e", icon:"farm", tags:["シミュレーション","2D"]},
+    {name:"BugQuest", genre:"ファンタジーRPG", desc:"王国アルセリアを舞台にした王道コマンドRPG。村と草原から、小さな冒険が始まる。", accent:"#ffb52e", icon:"quest", tags:["RPG","2D"]},
+    {name:"BugCity", genre:"都市開発シミュレーション", desc:"道路を引き、区画を分け、電力と交通を回す。何もない土地に、自分の都市を育てよう。", accent:"#2effc4", icon:"city", tags:["シミュレーション","都市"]},
+    {name:"BugCae", genre:"トップダウン・ドライブ", desc:"真上から見下ろす町を、MT車で走り回るドライブゲーム。シフト操作まで自分で握れ。", accent:"#ff8a2e", icon:"cae", tags:["ドライブ","車"]}
+  ];
+  var grid = document.getElementById("existingGrid");
+  titles.forEach(function(t){
+    var el = document.createElement("article");
+    el.className = "card reveal";
+    el.style.setProperty("--accent", t.accent);
+    el.innerHTML =
+      '<div class="card-art">' +
+        '<span class="card-icon"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[t.icon] + '</svg></span>' +
+        '<span class="card-glyph" aria-hidden="true">' + t.name.charAt(3) + '</span>' +
+        '<span class="badge">既存タイトル</span>' +
+      '</div>' +
+      '<div class="card-body">' +
+        '<p class="card-genre"></p><h4></h4><p class="card-desc"></p>' +
+        '<div class="card-tags">' + t.tags.map(function(x){return "<span>"+x+"</span>";}).join("") + '</div>' +
+      '</div>';
+    el.querySelector(".card-genre").textContent = t.genre;
+    el.querySelector("h4").textContent = t.name;
+    el.querySelector(".card-desc").textContent = t.desc;
+    grid.appendChild(el);
+  });
+
+  /* ---- marquee ---- */
+  var names = ["BugBarsLand","BugHak","BugBlade","BugHack","BugOps","BugRismo","BugFarm","BugQuest","BugCity","BugCae"];
+  var track = document.getElementById("marqueeTrack");
+  var seq = names.map(function(n,i){
+    var soon = i < 2 ? " <em>COMING SOON</em>" : "";
+    return "<span>" + n.toUpperCase() + soon + "</span><span aria-hidden=\"true\">◆</span>";
+  }).join("");
+  track.innerHTML = seq + seq;
+
+  /* ---- filters ---- */
+  var buttons = document.querySelectorAll(".filter");
+  var groups = document.querySelectorAll("[data-group]");
+  buttons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      buttons.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      var f = btn.getAttribute("data-filter");
+      groups.forEach(function(g){
+        g.hidden = !(f === "all" || g.getAttribute("data-group") === f);
+      });
+    });
+  });
+
+  /* ---- reveal on scroll ---- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (reduced || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold: 0.08});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---- hero particles ---- */
+  var canvas = document.getElementById("stars");
+  if (canvas && !reduced) {
+    var ctx = canvas.getContext("2d");
+    var W, H, pts = [], raf = null;
+    var colors = ["0,239,255","255,46,154","186,255,46","255,255,255"];
+    function resize(){
+      var r = canvas.parentElement.getBoundingClientRect();
+      W = canvas.width = Math.max(320, r.width);
+      H = canvas.height = Math.max(320, r.height);
+      var n = Math.min(110, Math.floor(W * H / 16000));
+      pts = [];
+      for (var i = 0; i < n; i++) {
+        pts.push({
+          x: Math.random()*W, y: Math.random()*H,
+          r: Math.random()*1.7 + .4,
+          vx: (Math.random()-.5)*.22, vy: -(Math.random()*.34 + .08),
+          c: colors[Math.floor(Math.random()*colors.length)],
+          a: Math.random()*.55 + .25
+        });
+      }
+    }
+    function tick(){
+      ctx.clearRect(0,0,W,H);
+      pts.forEach(function(p){
+        p.x += p.vx; p.y += p.vy;
+        if (p.y < -4) { p.y = H + 4; p.x = Math.random()*W; }
+        if (p.x < -4) p.x = W + 4;
+        if (p.x > W + 4) p.x = -4;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+        ctx.fillStyle = "rgba(" + p.c + "," + p.a + ")";
+        ctx.shadowColor = "rgba(" + p.c + ",.9)";
+        ctx.shadowBlur = 8;
+        ctx.fill();
+      });
+      ctx.shadowBlur = 0;
+      raf = requestAnimationFrame(tick);
+    }
+    resize();
+    tick();
+    var resizeTimer;
+    window.addEventListener("resize", function(){
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 160);
+    });
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden) { cancelAnimationFrame(raf); raf = null; }
+      else if (!raf) { tick(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
